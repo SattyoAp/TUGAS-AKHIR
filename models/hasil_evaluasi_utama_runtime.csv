@@ -1,0 +1,2 @@
+alpha,K,NDCG@10,Precision@10,runtime_detik,runtime_menit
+0.6,10,0.9452607922905851,0.48889521279959525,152.83,2.55

@@ -1,0 +1,2 @@
+alpha,K,evaluated_users,negative_sample,NDCG@5,Precision@5,Recall@5
+0.6,5,899,100,0.37409805020568143,0.26362625139043383,0.3466750771634146
