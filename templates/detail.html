@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% import "components.html" as ui %}
+
+{% block content %}
+<section class="detail-hero glass-panel">
+    <div class="detail-cover">
+        {% if book.cover_url %}
+            <img src="{{ book.cover_url }}" alt="{{ book.title }}">
+        {% else %}
+            <div class="cover-fallback big">NOVEL</div>
+        {% endif %}
+    </div>
+
+    <div class="detail-info">
+        <p class="badge small">📖 Detail Novel</p>
+        <h1>{{ book.title }}</h1>
+        <p class="detail-author">✍️ {{ book.author }}</p>
+        <p class="detail-genre">🏷️ {{ book.genres }}</p>
+
+        <div class="rating-box glass-card">
+            <strong>★ {{ "%.2f"|format(book.rating|float) }}</strong>
+        </div>
+
+        <h2>Sinopsis</h2>
+        <p class="synopsis">{{ book.description }}</p>
+    </div>
+</section>
+
+<section class="section glass-panel">
+    <div class="section-head">
+        <div>
+            <p class="badge small">🔁 Rekomendasi Novel </p>
+            <h2>Rekomendasi Paling Mirip dengan “{{ book.title }}”</h2>
+        </div>
+    </div>
+
+    <div class="book-grid compact-grid">
+        {% for book in recommendations %}
+            {{ ui.book_card(book) }}
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

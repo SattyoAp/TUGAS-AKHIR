@@ -1,0 +1,54 @@
+
+{% extends "layout.html" %}
+{% block title %}Home Novel{% endblock %}
+
+{% block content %}
+<header class="page-header">
+    <div>
+        <p class="eyebrow">Rekomendasi Novel</p>
+        <h2>Temukan novel yang sesuai dengan minatmu</h2>
+        <p class="muted">Menampilkan novel dari dataset. Total data tampil: {{ total }} novel.</p>
+    </div>
+
+    <form action="/cari" method="get" class="search-bar">
+        <span>⌕</span>
+        <input type="text" name="q" placeholder="Cari judul, genre, atau sinopsis...">
+        <button>Cari</button>
+    </form>
+</header>
+
+<section class="section-head">
+    <h3>Pilihan Terbaik untukmu</h3>
+    <a href="/cari">Lihat Semua ›</a>
+</section>
+
+<section class="book-grid">
+    {% for book in books %}
+    <a href="/novel/{{ book.id }}" class="book-card">
+        <div class="cover {{ book.cover_class }}">
+            <span>{{ book.views }}</span>
+        </div>
+        <h4>{{ book.title }}</h4>
+        <p>{{ book.genre }}</p>
+    </a>
+    {% endfor %}
+</section>
+
+<section class="section-head">
+    <h3>Paling Populer</h3>
+    <a href="/genre">Lihat Semua ›</a>
+</section>
+
+<section class="popular-list">
+    {% for book in popular %}
+    <a href="/novel/{{ book.id }}" class="popular-item">
+        <div class="rank">{{ loop.index }}</div>
+        <div class="mini-cover {{ book.cover_class }}"></div>
+        <div>
+            <h4>{{ book.title }}</h4>
+            <p>{{ book.genre }}</p>
+        </div>
+    </a>
+    {% endfor %}
+</section>
+{% endblock %}

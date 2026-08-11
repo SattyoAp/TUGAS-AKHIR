@@ -1,0 +1,88 @@
+{% extends "base.html" %}
+{% import "components.html" as ui %}
+
+{% block content %}
+<section class="hero glass-panel clean-hero">
+    <div class="hero-content">
+        <p class="badge">✨ Sistem Rekomendasi Novel</p>
+        <h1>Temukan Novel yang Paling Cocok untuk Kamu</h1>
+        <p>
+            Cari berdasarkan judul, penulis, atau genre. Setelah hasil muncul, klik salah satu novel
+            untuk melihat detail dan rekomendasi novel yang paling mirip dengan novel tersebut.
+        </p>
+
+        <form action="{{ url_for('search') }}" method="GET" class="search-box premium-search">
+            <div class="input-title glass-input">
+                <span>🔍</span>
+                <input type="text" name="title" placeholder="Cari judul novel...">
+            </div>
+
+            <div class="input-grid">
+                <div class="glass-input">
+                    <span>✍️</span>
+                    <input type="text" name="author" placeholder="Penulis...">
+                </div>
+
+                <div class="glass-input">
+                    <span>🏷️</span>
+                    <select name="genre">
+                        <option value="">Semua Genre...</option>
+                        {% for genre in genre_options %}
+                            <option value="{{ genre }}">{{ genre }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <button type="submit">Cari Novel</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="hero-feature glass-card">
+        {% if popular_books and popular_books[0].cover_url %}
+            <img src="{{ popular_books[0].cover_url }}" alt="cover">
+        {% endif %}
+
+        <div>
+            <p class="badge small">Top Novel</p>
+            <h2>{{ popular_books[0].title if popular_books else 'Novel Pilihan' }}</h2>
+            <p>{{ popular_books[0].author if popular_books else '' }}</p>
+            <span class="hero-rating">
+                ★ {{ "%.2f"|format(popular_books[0].rating|float) if popular_books else '4.80' }}
+            </span>
+        </div>
+    </div>
+</section>
+
+<section class="section glass-panel">
+    <div class="section-head">
+        <div>
+            <p class="badge small">✨ Mungkin Kamu Suka</p>
+            <h2>Novel Populer</h2>
+        </div>
+        <a href="{{ url_for('explore') }}" class="link-btn">Lihat Semua →</a>
+    </div>
+
+    <div class="book-grid compact-grid">
+        {% for book in popular_books %}
+            {{ ui.book_card(book) }}
+        {% endfor %}
+    </div>
+</section>
+
+<section class="section glass-panel genre-preview">
+    <div class="section-head">
+        <div>
+            <p class="badge small">🏷️ Pilih Kategori</p>
+            <h2>Genre Populer</h2>
+        </div>
+        <a href="{{ url_for('genres') }}" class="link-btn">Semua Genre →</a>
+    </div>
+
+    <div class="genre-strip">
+        {% for genre in genre_options[:8] %}
+            <a href="{{ url_for('genre_page', genre=genre) }}" class="genre-card glass-card">{{ genre }}</a>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

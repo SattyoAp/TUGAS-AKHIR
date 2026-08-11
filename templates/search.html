@@ -1,0 +1,44 @@
+
+{% extends "layout.html" %}
+{% block title %}Cari Novel{% endblock %}
+
+{% block content %}
+<header class="page-header">
+    <div>
+        <p class="eyebrow">Cari Novel</p>
+        <h2>Pencarian Novel</h2>
+        <p class="muted">Cari berdasarkan judul, genre, atau kata dalam sinopsis.</p>
+    </div>
+
+    <form action="/cari" method="get" class="search-bar">
+        <span>⌕</span>
+        <input type="text" name="q" placeholder="Contoh: fantasy, romance, system..." value="{{ q }}">
+        <button>Cari</button>
+    </form>
+</header>
+
+{% if q %}
+<section class="section-head">
+    <h3>Hasil pencarian: <span class="accent">{{ q }}</span></h3>
+    <span class="muted">{{ results|length }} hasil</span>
+</section>
+
+<section class="result-list">
+    {% for book in results %}
+    <a href="/novel/{{ book.id }}" class="result-item">
+        <div class="mini-cover large {{ book.cover_class }}"></div>
+        <div>
+            <h4>{{ book.title }}</h4>
+            <p class="genre">{{ book.genre }}</p>
+            <p class="desc">{{ book.description }}</p>
+        </div>
+    </a>
+    {% endfor %}
+</section>
+{% else %}
+<section class="empty-state">
+    <h3>Mulai cari novel favoritmu</h3>
+    <p>Masukkan kata kunci seperti fantasy, romance, adventure, mystery, atau judul novel.</p>
+</section>
+{% endif %}
+{% endblock %}

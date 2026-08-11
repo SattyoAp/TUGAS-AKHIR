@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Novel Rekomendasi</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="noise-layer"></div>
+    <div class="ambient a1"></div>
+    <div class="ambient a2"></div>
+    <div class="ambient a3"></div>
+
+    <div class="page full-page">
+
+        <header class="topbar glass-panel">
+
+            <a href="{{ url_for('index') }}" class="brand">
+                <span class="logo-mark">📚</span>
+                <span>NOVEL <b>REKOMENDASI</b></span>
+            </a>
+
+            <nav class="top-actions">
+
+                <a class="{{ 'active' if active == 'home' else '' }}"
+                   href="{{ url_for('index') }}">
+                    Home
+                </a>
+
+                <a class="{{ 'active' if active == 'genre' else '' }}"
+                   href="{{ url_for('genres') }}">
+                    Genre
+                </a>
+
+                <!-- Tombol Ganti Tema -->
+                <button id="themeToggle" class="theme-btn" title="Ganti Tema">
+                    🌙
+                </button>
+
+            </nav>
+
+        </header>
+
+        <main>
+
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    <div class="alert">
+                        {% for message in messages %}
+                            <p>{{ message }}</p>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            {% block content %}{% endblock %}
+
+        </main>
+
+    </div>
+
+    <script>
+
+        const themeToggle = document.getElementById("themeToggle");
+
+        function applyTheme(theme) {
+
+            document.documentElement.setAttribute("data-theme", theme);
+
+            localStorage.setItem("theme", theme);
+
+            if (theme === "dark") {
+                themeToggle.innerHTML = "🌙";
+            } else {
+                themeToggle.innerHTML = "☀️";
+            }
+
+        }
+
+        const savedTheme = localStorage.getItem("theme") || "dark";
+
+        applyTheme(savedTheme);
+
+        themeToggle.addEventListener("click", function () {
+
+            const current = document.documentElement.getAttribute("data-theme");
+
+            if (current === "dark") {
+                applyTheme("light");
+            } else {
+                applyTheme("dark");
+            }
+
+        });
+
+    </script>
+
+</body>
+</html>

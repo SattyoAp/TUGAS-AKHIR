@@ -1,0 +1,30 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<section class="page-head glass-panel">
+    <div>
+        <p class="badge small">🏷️ Genre Novel</p>
+        <h1>Semua Genre Novel</h1>
+        <p>Pilih genre untuk melihat daftar novel yang sesuai. Genre diambil langsung dari dataset.</p>
+    </div>
+</section>
+
+<section class="section glass-panel">
+    <div class="section-head">
+        <div>
+            <p class="badge small">📚 Daftar Genre</p>
+            <h2>{{ genres|length }} Genre Tersedia</h2>
+        </div>
+    </div>
+
+    <div class="genre-list">
+        {% for item in genres %}
+            <a href="{{ url_for('genre_page', genre=item.genre) }}" class="genre-item glass-card">
+                <span>{{ item.genre }}</span>
+                <strong>{{ item.count }}</strong>
+            </a>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

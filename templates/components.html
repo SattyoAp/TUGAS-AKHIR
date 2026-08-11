@@ -1,0 +1,35 @@
+
+{% macro book_card(book) %}
+<a href="{{ url_for('detail', book_id=book.book_id) }}" class="book-card glass-card">
+    <div class="cover-wrap">
+        {% if book.cover_url %}
+            <img src="{{ book.cover_url }}" alt="{{ book.title }}">
+        {% else %}
+            <div class="cover-fallback">NOVEL</div>
+        {% endif %}
+        <div class="cover-shade"></div>
+    </div>
+
+    <div class="book-info">
+    <h3>{{ book.title }}</h3>
+    <p class="author">{{ book.author }}</p>
+
+    <div class="rating-line">
+        <span class="stars">★★★★★</span>
+        <strong>{{ "%.2f"|format(book.rating|float) }}</strong>
+    </div>
+
+    {% if book.get("final_score") %}
+    <div class="score-mini">
+        <div class="match-mini">
+            🎯 {{ "%.1f"|format(book.match_percent|float) }}% Match
+        </div>
+        <div class="hybrid-mini">
+            Hybrid {{ "%.3f"|format(book.final_score|float) }}
+        </div>
+    </div>
+    {% endif %}
+    
+</div>
+</a>
+{% endmacro %}

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Novel Recommender{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="logo">N</div>
+            <div>
+                <h1>NovelRec</h1>
+                <p>Hybrid BM25 + MF</p>
+            </div>
+        </div>
+
+        <nav class="side-nav">
+
+            <a class="{{ 'active' if active == 'home' else '' }}" href="/">
+                ⌂ <span>Home</span>
+            </a>
+
+            <a class="{{ 'active' if active == 'cari' else '' }}" href="/cari">
+                ⌕ <span>Cari</span>
+            </a>
+
+            <a class="{{ 'active' if active == 'genre' else '' }}" href="/genre">
+                ▦ <span>Genre</span>
+            </a>
+
+        </nav>
+
+        <div class="side-card">
+            <strong>Dataset Novel</strong>
+            <p>Data yang tampil diambil dari database/CSV novel yang kamu masukkan ke folder data.</p>
+        </div>
+
+        <!-- Tombol Ganti Tema -->
+        <div style="margin-top:20px;">
+            <button id="themeToggle" class="theme-btn">
+                🌙 Dark Mode
+            </button>
+        </div>
+
+    </aside>
+
+    <main class="content">
+        {% block content %}{% endblock %}
+    </main>
+
+    <script>
+
+        const themeBtn = document.getElementById("themeToggle");
+
+        function applyTheme(theme){
+
+            document.documentElement.setAttribute("data-theme", theme);
+
+            localStorage.setItem("theme", theme);
+
+            if(theme==="dark"){
+                themeBtn.innerHTML="🌙 Dark Mode";
+            }else{
+                themeBtn.innerHTML="☀️ Light Mode";
+            }
+
+        }
+
+        const savedTheme = localStorage.getItem("theme") || "dark";
+
+        applyTheme(savedTheme);
+
+        themeBtn.addEventListener("click",function(){
+
+            const current=document.documentElement.getAttribute("data-theme");
+
+            applyTheme(
+                current==="dark"
+                ? "light"
+                : "dark"
+            );
+
+        });
+
+    </script>
+
+</body>
+</html>

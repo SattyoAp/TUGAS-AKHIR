@@ -1,0 +1,37 @@
+
+{% extends "layout.html" %}
+{% block title %}Genre Novel{% endblock %}
+
+{% block content %}
+<header class="page-header">
+    <div>
+        <p class="eyebrow">Genre</p>
+        <h2>Jelajahi Genre Novel</h2>
+        <p class="muted">Pilih genre untuk menampilkan novel yang sesuai.</p>
+    </div>
+</header>
+
+<section class="genre-pills">
+    {% for g, count in genres %}
+    <a href="/genre?g={{ g }}" class="{{ 'active' if selected == g|lower else '' }}">
+        {{ g }} <span>{{ count }}</span>
+    </a>
+    {% endfor %}
+</section>
+
+<section class="section-head">
+    <h3>{{ selected|title if selected else 'Novel dari Dataset' }}</h3>
+</section>
+
+<section class="book-grid">
+    {% for book in books %}
+    <a href="/novel/{{ book.id }}" class="book-card">
+        <div class="cover {{ book.cover_class }}">
+            <span>{{ book.views }}</span>
+        </div>
+        <h4>{{ book.title }}</h4>
+        <p>{{ book.genre }}</p>
+    </a>
+    {% endfor %}
+</section>
+{% endblock %}
